@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bakery-sales-forecast"
+version = "0.1.0"
+description = "End-to-end ML pipeline for daily bakery sales forecasting"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Pierre-Yves" }
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
