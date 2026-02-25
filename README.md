@@ -1,13 +1,13 @@
-# Bakery Daily Sales Forecasting (La Baule)
+# Prévisions de ventes de baguettes pour une boulangerie (La Baule)
 
 ## Objectif
-Ce projet construit un pipeline ML complet pour prédire les ventes journalières du produit le plus vendu d'une boulangerie.
-Le but métier est d'aider la production quotidienne pour limiter gaspillage et ruptures.
+Ce projet construit un pipeline ML complet pour prédire les ventes journalières du produit le plus vendu d'une boulangerie (sa baguette tradition).
+Le but est surtout d'aider la production quotidienne pour limiter gaspillage et ruptures de stock.
 
 ## Fonctionnalités
-- Nettoyage des ventes transactionnelles.
+- Nettoyage des transactions.
 - Agrégation journalière par produit.
-- Sélection automatique du produit le plus vendu.
+- Sélection automatique du produit le plus vendu (sa baguette tradition dans le cas de cette boulangerie).
 - Enrichissement calendrier (fériés France + vacances scolaires zone B + ponts).
 - Enrichissement météo (Meteostat/Open-Meteo) pour La Baule-Escoublac.
 - Features de lag (1, 7, 14, 28 jours).
@@ -15,7 +15,7 @@ Le but métier est d'aider la production quotidienne pour limiter gaspillage et 
 - Évaluation MAE/RMSE.
 - Sauvegarde modèle, prédictions test et graphique.
 - Génération d'un plan de production 7 jours.
-- Prévisions alignées sur la date courante (ex: 2026) même si l'historique s'arrête en 2022.
+- Prévisions alignées sur la date courante.
 - Interface Streamlit pour le boulanger.
 
 ## Structure
@@ -66,11 +66,6 @@ Lancer l'application métier:
 ```bash
 streamlit run app.py
 ```
-
-Image de fond optionnelle:
-- déposer l'image dans `assets/bakery_background.jpg`
-- l'interface l'appliquera automatiquement au chargement
-
 Fonctions de l'interface:
 - Choix d'un jour de prévision.
 - Affichage de la prévision pour ce jour + les 3 jours suivants.
@@ -103,6 +98,6 @@ git init
 git branch -M main
 git add .
 git commit -m "Initial commit: bakery forecasting pipeline + streamlit app"
-git remote add origin https://github.com/<GITHUB_USER>/<REPO_NAME>.git
+git remote add origin https://github.com/pierreyveshamy/bagAIt.git
 git push -u origin main
 ```

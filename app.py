@@ -33,10 +33,6 @@ def _inject_background(image_path: Path) -> None:
     st.markdown(
         f"""
         <style>
-        :root {{
-            --bakery-text: #2a1a0f;
-        }}
-
         .stApp {{
             background:
                 linear-gradient(rgba(255, 248, 235, 0.70), rgba(255, 248, 235, 0.70)),
@@ -60,47 +56,6 @@ def _inject_background(image_path: Path) -> None:
             border: 1px solid rgba(110, 73, 38, 0.15);
             border-radius: 14px;
             padding: 1.2rem 1.4rem 1.4rem 1.4rem;
-        }}
-
-        .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
-        .stApp p, .stApp label, .stApp span, .stApp li, .stApp small,
-        .stApp [data-testid="stMarkdownContainer"],
-        .stApp [data-testid="stMetricLabel"],
-        .stApp [data-testid="stMetricValue"] {{
-            color: var(--bakery-text) !important;
-        }}
-
-        .stApp input, .stApp textarea, .stApp select,
-        .stApp [data-baseweb="select"] *,
-        .stApp [data-testid="stDateInput"] *,
-        .stApp [data-testid="stSlider"] * {{
-            color: var(--bakery-text) !important;
-        }}
-
-        .stApp [data-testid="stDateInput"] [data-baseweb="input"] {{
-            background: rgba(255, 255, 255, 0.96) !important;
-            border: 1px solid rgba(110, 73, 38, 0.35) !important;
-            border-radius: 8px !important;
-        }}
-
-        .stApp [data-testid="stDateInput"] input {{
-            background: rgba(255, 255, 255, 0.96) !important;
-            color: var(--bakery-text) !important;
-            -webkit-text-fill-color: var(--bakery-text) !important;
-        }}
-
-        .stApp [data-testid="stDateInput"] svg {{
-            fill: var(--bakery-text) !important;
-            color: var(--bakery-text) !important;
-        }}
-
-        .stApp [data-testid="stDataFrame"] {{
-            background: rgba(255, 255, 255, 0.92);
-            border-radius: 10px;
-        }}
-
-        .stApp [data-testid="stSidebar"] * {{
-            color: var(--bakery-text) !important;
         }}
         </style>
         """,
@@ -144,7 +99,7 @@ def main() -> None:
     config = get_config()
     _inject_background(config.project_root / "assets" / "bakery_background.jpg")
     st.title("Prévision ventes boulangerie")
-    st.caption("Interface simplifiée: choisissez une date et obtenez la prévision pour cette date + 3 jours.")
+    st.caption("Choisissez une date et obtenez la prévision pour cette date + 3 jours.")
     st.caption(f"Localisation météo: {config.city} ({config.latitude}, {config.longitude})")
 
     required_files = [
@@ -263,7 +218,6 @@ def main() -> None:
         file_name=f"plan_production_{selected_date}_{selected_date + timedelta(days=3)}.csv",
         mime="text/csv",
     )
-
 
 if __name__ == "__main__":
     main()
